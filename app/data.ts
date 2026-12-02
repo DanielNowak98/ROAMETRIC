@@ -54,6 +54,17 @@ export const products: Product[] = [
   // ROAMETRIC-Teile aus den eigenen CAD-Daten. Bilder: gerendert aus den STEP-Dateien (scripts/render-step/).
   // Preise noch offen: ohne `price` zeigt die Seite „Preis auf Anfrage“.
   {
+    slug: 'ladestation-edge-uhr-hrm',
+    name: 'Ladestation für Edge, Uhr & HRM',
+    category: 'Fahrrad',
+    material: 'PA12',
+    desc: 'Ein Platz für Radcomputer, Uhr und Brustgurt — alles lädt gleichzeitig, die Kabel laufen unsichtbar durch die Station.',
+    color: '#252725',
+    image: '/assets/products/teile/ladestation-edge-uhr-hrm.webp',
+    images: ['/assets/products/teile/ladestation-edge-uhr-hrm-2.webp'],
+    badge: 'Neu',
+  },
+  {
     slug: 'garmin-edge-1050-halter',
     name: 'Out-Front-Halter Edge 1050',
     category: 'Fahrrad',
