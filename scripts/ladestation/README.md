@@ -3,8 +3,10 @@
 Parametrisches Modell über Distanzfelder (numpy + scikit-image). Alle Maße stehen oben in `ladestation.py` im Dict `P`.
 
 ```bash
-python3 scripts/ladestation/ladestation.py ladestation.stl --res 0.5
+python3 scripts/ladestation/ladestation.py ladestation.stl --modell edge540 --res 0.5
 ```
+
+Modelle: `edge1050`, `edge540` (Tabelle `MODELLE`). Die Tasten an der Unterseite werden über `relief_w` freigestellt.
 
 - `--res`: Rasterweite in mm (0,5 ergibt ca. 780.000 Dreiecke, ~39 MB)
 - `--geraete geraete.npz`: zusätzlich symbolische Geräte für Renderings

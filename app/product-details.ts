@@ -23,7 +23,7 @@ export const productDetails: Record<string, ProductDetail> = {
     story: [
       'Nach der Runde liegen Radcomputer, Uhr und Brustgurt meist verteilt in der Wohnung — und am nächsten Morgen ist mindestens eins davon leer. Die Ladestation gibt allen drei einen festen Platz: Der Edge steht leicht geneigt im Sockel, die Uhr legst du um die Säule, das HRM-Modul liegt in seiner Mulde.',
       'Die Ladekabel laufen in Kanälen auf der Unterseite und kommen gebündelt hinten heraus. Für den Edge gibt es eine Durchführung für den USB-C-Stecker, für Uhr und HRM je einen Kanal für den Garmin-Ladestecker. Die Stützen hinter dem Edge lassen in der Mitte Platz für die Halterungsaufnahme auf der Geräterückseite.',
-      'Konstruiert für den Edge 1050 und das Modul des HRM 600. Varianten für andere Edge-Modelle auf Anfrage. ' + GARMIN_HINWEIS,
+      'Erhältlich für den Edge 1050 und den Edge 540. Die Tasten an der Geräteunterseite bleiben frei: Der Edge steht nur auf seinen äußeren Ecken. Weitere Edge-Modelle auf Anfrage. ' + GARMIN_HINWEIS,
     ],
     highlights: [
       { title: 'Drei Geräte, ein Platz', text: 'Edge, Uhr und Brustgurt laden gleichzeitig.' },
@@ -31,10 +31,11 @@ export const productDetails: Record<string, ProductDetail> = {
       { title: 'Passgenau', text: 'Nach den Herstellermaßen von Edge 1050 und HRM 600 konstruiert.' },
       { title: 'Schönes Geschenk', text: 'Für alle, die mit Garmin trainieren.' },
     ],
-    useCases: ['Garmin Edge 1050', 'Garmin-Uhren', 'HRM 600', 'Schreibtisch'],
+    useCases: ['Edge 1050', 'Edge 540', 'Garmin-Uhren', 'HRM 600'],
     specs: [
       { label: 'Abmessungen (CAD)', value: 'ca. 220 × 110 × 100 mm' },
-      { label: 'Edge-Aufnahme', value: 'für 60,2 × 16,3 mm (Edge 1050), 15° geneigt' },
+      { label: 'Varianten', value: 'Edge 1050 (60,2 × 118,5 × 16,3 mm) · Edge 540 (57,8 × 85,1 × 19,6 mm)' },
+      { label: 'Edge-Aufnahme', value: '15° geneigt, Tasten an der Unterseite freigestellt' },
       { label: 'Uhrensäule', value: 'Umfang ca. 122 mm' },
       { label: 'HRM-Mulde', value: 'für Modul 68,0 × 31,6 × 10,0 mm (HRM 600)' },
       { label: 'Kabelführung', value: '3 Kanäle, USB-C-Durchführung, Ausgang hinten' },

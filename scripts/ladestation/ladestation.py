@@ -4,7 +4,7 @@
 Modelliert über Distanzfelder (Vereinigen, Abziehen, Verrunden), vernetzt mit Marching Cubes
 und als binäre STL exportiert. Alle Maße in mm. Koordinaten: x nach rechts, y nach hinten, z nach oben.
 
-Aufruf: python3 scripts/ladestation/ladestation.py out/ladestation.stl [--res 0.5] [--geraete out/geraete.npz]
+Aufruf: python3 scripts/ladestation/ladestation.py out/ladestation.stl [--modell edge540] [--res 0.5] [--geraete out/geraete.npz]
 """
 import argparse, math, struct
 import numpy as np
@@ -29,6 +29,13 @@ P = dict(
     # Füße
     foot_d=12.5, foot_depth=1.5,
 )
+
+
+# Gerätevarianten (Herstellermaße B × H × T). knob_s: geschätzte Höhe der Halterungsaufnahme auf der Rückseite.
+MODELLE = {
+    'edge1050': dict(edge_w=60.2, edge_h=118.5, edge_t=16.3, rail_h=80, cross_top=32, knob_s=62, relief_w=42),
+    'edge540':  dict(edge_w=57.8, edge_h=85.1, edge_t=19.6, rail_h=60, cross_top=20, knob_s=42, relief_w=40),
+}
 
 
 # ------------------------------------------------------------------ SDF-Bausteine
@@ -96,11 +103,15 @@ def station(x, y, z):
         rail = box3(u, s, t, (cu, p['rail_h'] / 2 - 4, tw + p['rail_t'] / 2), (p['rail_w'] / 2, p['rail_h'] / 2 + 4, p['rail_t'] / 2), 4)
         d = smin(d, rail, 4)
     # Steg bis s = 32 (die Aufnahme auf der Geräterückseite liegt darüber)
-    cross = box3(u, s, t, (0, 12, tw + p['rail_t'] / 2), (p['rail_gap'] / 2 + p['rail_w'], 20, p['rail_t'] / 2), 4)
+    ct = p['cross_top']
+    cross = box3(u, s, t, (0, (ct - 8) / 2, tw + p['rail_t'] / 2), (p['rail_gap'] / 2 + p['rail_w'], (ct + 8) / 2, p['rail_t'] / 2), 4)
     d = smin(d, cross, 6)
     # Geräteaufnahme ausschneiden (Sitzfläche s = 0)
     pocket = box3(u, s, t, (0, 100, tw / 2), (hw, 100, tw / 2), 1.0)
     d = sub(d, pocket)
+    # Tasten an der Geräteunterseite freistellen: das Gerät steht nur auf den äußeren Ecken
+    relief = box3(u, s, t, (0, -2.5, tw / 2), (p['relief_w'] / 2, 3, tw / 2 - 0.5), 1.5)
+    d = sub(d, relief)
     # USB-C-Stecker nach unten durchführen
     usbc = box3(u, s, t, (0, -30, p['edge_t'] / 2), (p['usbc_w'] / 2, 31, p['usbc_t'] / 2), 1.5)
     d = sub(d, usbc)
@@ -157,8 +168,8 @@ def devices(x, y, z):
     """Symbolische Geräte für das Anwendungs-Rendering (nicht Teil der STL)."""
     p = P
     u, s, t = edge_frame(x, y, z)
-    edge = box3(u, s, t, (0, p['edge_t'] * 0 + 118.5 / 2 + 0.2, p['edge_t'] / 2 + 0.4), (p['edge_w'] / 2, 118.5 / 2, p['edge_t'] / 2), 4)
-    knob = np.hypot(u, s - 62) - 15
+    edge = box3(u, s, t, (0, p['edge_h'] / 2 + 0.2, p['edge_t'] / 2 + 0.4), (p['edge_w'] / 2, p['edge_h'] / 2, p['edge_t'] / 2), 4)
+    knob = np.hypot(u, s - p['knob_s']) - 15
     knob = np.maximum(knob, np.abs(t - (p['edge_t'] + 3)) - 3)
     edge = np.minimum(edge, knob)
     # Uhr: Gehäuse vor der Säule, Armband um die Säule
@@ -217,7 +228,9 @@ if __name__ == '__main__':
     ap.add_argument('out')
     ap.add_argument('--res', type=float, default=0.5)
     ap.add_argument('--geraete', default=None)
+    ap.add_argument('--modell', default='edge1050', choices=sorted(MODELLE))
     a = ap.parse_args()
+    P.update(MODELLE[a.modell])
     B = ((-113, 113), (-58, 58), (-2, 104))
     v, f, n = mesh(station, a.res, B)
     write_stl(a.out, v, f)
