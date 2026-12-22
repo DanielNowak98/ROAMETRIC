@@ -51,7 +51,7 @@ Dazu kommt der Service **Ersatzteile auf Abruf** (`/ersatzteile`), der für alle
 
 - **Next.js 16 App Router über `vinext`** (Vite-basiert), React 19, Tailwind 4, TypeScript.
 - Self-Hosting als reiner Node-Server: `npm run build && npm run start` → Port 3000.
-  *Nicht* `vite preview` und kein Cloudflare/Wrangler. Das gilt nur für den alten `main`-Stand.
+  *Nicht* `vite preview` und kein Cloudflare/Wrangler (alter Stand vor PR #3).
 - Node ≥ 22.13.
 
 ### Stolperfallen (schon passiert, nicht wiederholen)
@@ -59,7 +59,7 @@ Dazu kommt der Service **Ersatzteile auf Abruf** (`/ersatzteile`), der für alle
 - **Links:** Immer die eigene Komponente aus `app/link.tsx` verwenden, **nicht `next/link`**.
 - **Client/Server-Grenze:** Aus Dateien mit `'use client'` keine reinen Daten (Arrays, Objekte) exportieren, die Server-Komponenten importieren. Gemeinsame Daten gehören nach `app/data.ts` (Beispiel: `legalLinks`).
 - **`<nav>` ist global gestylt bzw. versteckt.** Für Footer-Links, Breadcrumbs u. Ä. ein `<div>` mit Klasse verwenden, kein `<nav>`.
-- **Basis-Branch ist `katalog-ohne-shop`**, nicht `main`. `main` ist ein älterer Stand mit Cloudflare-Setup.
+- **Basis-Branch ist `main`** (seit PR #3). `katalog-ohne-shop` und `design/v3-katalog` sind veraltet, nicht mehr darauf aufbauen.
 
 ---
 
@@ -107,11 +107,11 @@ Slugs: Kleinbuchstaben, Bindestriche, Umlaute ausgeschrieben (`ruecklichthalter`
 
 ## 7. Git & Deploy
 
-- Feature-Branches von `katalog-ohne-shop` abzweigen: `design/…`, `produkt/<slug>`, `fix/…`.
-- PRs gegen **`katalog-ohne-shop`**. Ein Thema pro PR, deutsche Commit-Messages im Imperativ/Präsens („Neues Produkt: …“, „Footer: …“).
-- Nie direkt auf `main` oder `katalog-ohne-shop` pushen. Daniel merged selbst.
+- Feature-Branches von `main` abzweigen: `design/…`, `produkt/<slug>`, `fix/…`.
+- PRs gegen **`main`**. Ein Thema pro PR, deutsche Commit-Messages im Imperativ/Präsens („Neues Produkt: …“, „Footer: …“).
+- Nie direkt auf `main` pushen. Daniel merged selbst.
 - **Testserver:** `ubuntutest` (192.168.0.251), App unter `/srv/apps/`, erreichbar auf `http://192.168.0.251:3000/`, läuft als systemd-Dienst mit `npm run start`.
-  Update: `git pull && npm ci && npm run build && sudo systemctl restart <dienst>`. Den Dienstnamen gegebenenfalls mit `systemctl list-units | grep -i roametric` prüfen.
+  Der Server soll auf `main` laufen. Update: `git checkout main && git pull && npm ci && npm run build && sudo systemctl restart <dienst>`. Den Dienstnamen gegebenenfalls mit `systemctl list-units | grep -i roametric` prüfen.
   **sudo-Passwörter gibt Daniel selbst ein.** Nicht danach fragen und nicht speichern.
 
 ---
@@ -133,7 +133,8 @@ Slugs: Kleinbuchstaben, Bindestriche, Umlaute ausgeschrieben (`ruecklichthalter`
 - **Rucksack-Spender** ist eigentlich ein **Tape-Spender mit MOLLE-Halter** (CAD: `Tape-Spender/Rucksack-Spender-v2-MOLLE`). Name, `desc` und Detailtext müssen korrigiert werden, eventuell auch der Slug (mit Redirect).
 - **Preise** fehlen für alle Produkte („Preis auf Anfrage“).
 - **Ladestation:** Position der Halterungsaufnahme auf der Edge-Rückseite und Größe des Garmin-Steckers sind geschätzt. Vor dem Verkauf mit einem Testdruck prüfen (`rail_gap`, `relief_w` in `scripts/ladestation/ladestation.py`).
-- **Impressum und Datenschutz** brauchen echte Inhalte und eine rechtliche Prüfung.
+- **Impressum:** Struktur steht, Daten zentral in `anbieter` (`app/data.ts`). Es fehlen Straße/PLZ und der Steuerstatus (nach Gewerbeanmeldung). Danach rechtlich prüfen lassen.
+- **Datenschutz** braucht noch einen echten Text (Generator) und eine rechtliche Prüfung.
 - **Van** hat keine Produkte.
 
 ---
