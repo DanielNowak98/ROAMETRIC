@@ -254,3 +254,5 @@
 .coming-soon-tag{font:800 10px var(--font-mono);letter-spacing:.2em;background:var(--ink);color:var(--sand);padding:7px 12px}
 .coming-soon h3{font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;margin:6px 0 0;max-width:640px}
 .coming-soon p{margin:0;color:#5f605a;max-width:560px;line-height:1.7}
+.legal-missing{background:#f3e6d3;color:#7a5326;border:1px dashed #b58a55;padding:1px 6px;font-size:.95em}
+.legal-body code{font:600 12px var(--font-mono);background:rgba(0,0,0,.06);padding:1px 5px}

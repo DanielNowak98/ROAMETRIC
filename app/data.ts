@@ -33,6 +33,37 @@ export const legalLinks = [
   { href: '/datenschutz', label: 'Datenschutz' },
 ];
 
+/**
+ * Anbieterangaben für Impressum (§ 5 DDG) und Datenschutz.
+ * Leere Felder erscheinen auf der Seite als sichtbarer Platzhalter — vor dem Livegang alles ausfüllen.
+ */
+export const anbieter = {
+  marke: 'ROAMETRIC',
+  /** Vollständiger Vor- und Nachname (Einzelunternehmen). */
+  inhaber: 'Daniel Frank Nowak',
+  /** Ladungsfähige Anschrift, kein Postfach. */
+  strasse: '',
+  plz: '',
+  ort: 'Bochum',
+  land: 'Deutschland',
+  email: 'hello@roametric.de',
+  /** Optional. Leer lassen = keine Telefonnummer im Impressum. */
+  telefon: '',
+  /**
+   * Umsatzsteuer: 'offen' (Gewerbe noch nicht angemeldet), 'kleinunternehmer' (§ 19 UStG) oder 'ust-id'.
+   */
+  umsatzsteuer: 'offen' as 'offen' | 'kleinunternehmer' | 'ust-id',
+  /** Nur bei umsatzsteuer: 'ust-id', z. B. 'DE123456789'. */
+  ustId: '',
+  /** Stand des Impressums (TT.MM.JJJJ). */
+  stand: '22.12.2026',
+};
+
+/** true, sobald alle Pflichtangaben des Impressums ausgefüllt sind. */
+export const impressumVollstaendig = Boolean(
+  anbieter.inhaber && anbieter.strasse && anbieter.plz && anbieter.ort && anbieter.email && anbieter.umsatzsteuer !== 'offen' && (anbieter.umsatzsteuer !== 'ust-id' || anbieter.ustId),
+);
+
 export type Category = { slug: string; name: string; kicker: string; icon: string; intro: string };
 
 export const categories: Category[] = [

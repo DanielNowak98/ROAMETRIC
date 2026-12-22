@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { LegalPage, Placeholder } from '../legal-page';
+import { anbieter } from '../data';
 
 export const metadata: Metadata = { title: 'Datenschutz' };
 
@@ -15,6 +16,6 @@ export default function Datenschutz() {
       <div><dt>Schriften</dt><dd>Lokal vom eigenen Server ausgeliefert, keine Verbindung zu Google Fonts</dd></div>
     </dl>
     <h2>Verantwortlicher</h2>
-    <p>[Name, Anschrift, E-Mail — wie im Impressum]</p>
+    <p>{anbieter.inhaber} ({anbieter.marke})<br/>{anbieter.strasse || '[Straße und Hausnummer]'}<br/>{anbieter.plz || '[PLZ]'} {anbieter.ort}<br/>E-Mail: <a href={`mailto:${anbieter.email}`}>{anbieter.email}</a></p>
   </LegalPage>;
 }
